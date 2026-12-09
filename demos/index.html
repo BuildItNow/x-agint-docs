@@ -3,145 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x-agint 演示 · 订票与查票</title>
+<title>x-agint 演示索引</title>
 <style>
-  :root{--bg:#0d1117;--fg:#e6edf3;--muted:#9fb3cc;--line:#202832;--accent:#40dc87;--warn:#e5484d}
+  :root{--bg:#0d1117;--fg:#e6edf3;--muted:#9fb3cc;--line:#202832;--accent:#40dc87}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-  main{max-width:1080px;margin:0 auto;padding:40px 24px 90px}
-  .crumb{color:var(--muted);font-size:14px;margin-bottom:24px}
+  main{max-width:960px;margin:0 auto;padding:56px 24px 90px}
+  .crumb{color:var(--muted);font-size:14px;margin-bottom:26px}
   .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   .crumb a:hover{color:var(--accent)}
-  h1{font-size:30px;line-height:1.35;margin:0 0 12px}
-  .lead{color:var(--muted);margin:0 0 26px}
-  .toc{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 46px}
-  .toc a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px}
-  .toc a:hover{border-color:var(--accent);color:var(--accent)}
-  section{margin-top:56px;padding-top:34px;border-top:1px solid var(--line)}
-  section h2{font-size:26px;line-height:1.4;margin:0 0 12px}
-  video,img{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#000}
-  .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 8px;color:var(--muted);font-size:14px}
-  .meta b{color:var(--fg);font-weight:600}
-  h3{font-size:19px;margin:34px 0 12px}
-  ol{padding-left:22px;margin:0}
-  li{margin:0 0 8px}
-  .card{margin-top:22px;padding:18px 20px;border:1px solid var(--accent);border-radius:10px;background:rgba(64,220,135,.07)}
-  .card p{margin:0 0 8px}
-  .card p:last-child{margin:0}
-  .note{margin-top:24px;color:var(--muted);font-size:14px}
-  .note b{color:var(--warn)}
-  figcaption{color:var(--muted);font-size:14px;margin:8px 0 0}
-  figure{margin:0}
-  .neg{color:var(--warn);font-weight:600}
-  .src{margin:0 0 8px;color:var(--muted);font-size:14px}
-  .src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+  h1{font-size:32px;margin:0 0 12px}
+  .lead{color:var(--muted);margin:0 0 40px;max-width:70ch}
+  h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}
+  ul{list-style:none;padding:0;margin:0 0 44px}
+  li{margin:0 0 14px}
+  a.card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;transition:border-color .15s}
+  a.card:hover{border-color:var(--accent)}
+  .t{font-size:20px;font-weight:600;display:block;margin-bottom:6px}
+  .d{color:var(--muted);font-size:15px}
+  .tags{margin-top:10px;color:var(--accent);font-size:13px}
 </style>
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="https://github.com/BuildItNow/x-agint-docs">x-agint-docs</a> · 演示视频</div>
+  <div class="crumb"><a href="https://github.com/BuildItNow/x-agint-docs">x-agint-docs</a> · 演示</div>
 
-  <h1>两段完整录屏：订票与查票</h1>
-  <p class="lead">浏览器与 x-agint 控制台并列同屏：左边是 agent 正在操作的真实网页，右边是它自己的工具调用面板。两段都按 <b>2 倍速</b>播放，均由已发布的 <b>@x-agint/browser</b> 驱动，没有补拍。</p>
+  <h1>演示</h1>
+  <p class="lead">两组录屏：一组是 AI 智能体驱动<b>真实机器人</b>走完一趟往返，一组是它在<b>真实网站</b>上完成订票与查票。画面全部现场录制，没有补拍。</p>
 
-  <div class="toc">
-    <a href="#flight">订票 · 杭州 → 重庆</a>
-    <a href="#train">查票 · 重庆 → 杭州</a>
-  </div>
+  <h2>Robody · 真机移动</h2>
+  <ul>
+    <li><a class="card" href="robody.html">
+      <span class="t">阳台 ⇄ 餐厅：一次会话走完去程与返程</span>
+      <span class="d">两段录屏 142.97 s / 71.97 s · 1562×880 · 2 倍速 · 穿过家具、迂回试探、被宠物拦停、重新规划</span>
+      <span class="tags">robody MCP · map_goto · sense · move_paths · LEAP_ROS / ROS2 Humble</span>
+    </a></li>
+  </ul>
 
-  <section id="flight">
-    <h2>订票：杭州 → 重庆，周六下午的直飞</h2>
-    <figure>
-      <video controls preload="metadata" playsinline src="../assets/flight-demo/flight-booking.mp4"></video>
-      <figcaption>片头卡 → 带字幕正文 → 片尾结论卡三段合成。</figcaption>
-    </figure>
-    <div class="meta">
-      <span>时长 <b>31.0 秒</b></span>
-      <span>分辨率 <b>1920×1080</b></span>
-      <span>播放速度 <b>2 倍速</b></span>
-    </div>
-    <p class="src">原文件：<a href="../assets/flight-demo/flight-booking.mp4">flight-booking.mp4</a></p>
-
-    <h3>过程</h3>
-    <ol>
-      <li>打开飞猪机票频道首页</li>
-      <li>填写出发地杭州、到达地重庆</li>
-      <li>选择出发日期：2026-12-12（本周六）</li>
-      <li>点击搜索，进入航班结果页</li>
-      <li>筛选起飞时段：下午 12:00-17:59</li>
-      <li>选定厦航 MF8473 ¥350，点击订票</li>
-      <li>跳转登录页，预订流程完整走通</li>
-    </ol>
-
-    <h3>片尾结论</h3>
-    <div class="card">
-      <p>周六下午 <b>7 班直飞</b>，最低 <b>厦航 MF8473 ¥350</b>（官网同价）。</p>
-      <p>候补：长龙 GJ8976 ¥366、厦航 MF8025 ¥438。</p>
-    </div>
-
-    <h3>页面内跑一遍：GIF</h3>
-    <p>取「点击搜索 → 筛选下午时段 → 选定厦航 MF8473 ¥350」，直接从上面那条 2 倍速 mp4 里截出 13–25 秒，1920×1080、8 fps。</p>
-    <figure>
-      <img loading="lazy" src="../assets/flight-demo/flight-booking-2x.gif" alt="飞猪订票：点击搜索进结果页、筛选下午时段、选定厦航 MF8473 ¥350">
-    </figure>
-
-    <h3>用到的工具</h3>
-    <ol>
-      <li><code>browser_page_open</code></li>
-      <li><code>browser_page_click</code></li>
-      <li><code>browser_page_search</code></li>
-      <li><code>browser_page_click</code></li>
-      <li><code>browser_page_click</code></li>
-      <li><code>browser_page_click</code></li>
-      <li><code>browser_read_element_children</code></li>
-      <li><code>browser_page_screenshot_for_llm</code></li>
-    </ol>
-
-    <p class="note"><b>全程未登录、未付款</b>——订票停在飞猪登录页，真实下单需要账号与支付。票价是飞猪当场返回的报价。</p>
-  </section>
-
-  <section id="train">
-    <h2>查票：重庆 → 杭州，周末返程有没有 16:00-18:00 的车次</h2>
-    <figure>
-      <video controls preload="metadata" playsinline src="../assets/train-12306-demo/train-12306.mp4"></video>
-      <figcaption>片头卡 → 带字幕正文 → 片尾结论卡三段合成。</figcaption>
-    </figure>
-    <div class="meta">
-      <span>时长 <b>21.8 秒</b></span>
-      <span>分辨率 <b>1920×1080</b></span>
-      <span>播放速度 <b>2 倍速</b></span>
-    </div>
-    <p class="src">原文件：<a href="../assets/train-12306-demo/train-12306.mp4">train-12306.mp4</a></p>
-
-    <h3>过程</h3>
-    <ol>
-      <li>打开 12306 官网，进入火车票查询</li>
-      <li>选择出发站重庆、到达站杭州</li>
-      <li>出发日期 2026-12-13（周日），点击查询</li>
-      <li>共 11 个车次，筛选发车时间 12:00-18:00</li>
-      <li>筛选后仅 V594(12:14)、D58(14:09) 两个车次</li>
-      <li class="neg">均不在 16:00-18:00，无符合条件的班次</li>
-      <li>切换到周一 12-14 作对照验证</li>
-      <li>同时段仍仅 2 个车次，结论一致</li>
-    </ol>
-
-    <h3>片尾结论</h3>
-    <div class="card">
-      <p>周日 12-13 <b>不存在</b> 16:00-18:00 发车班次。</p>
-      <p>全天 11 个车次，最晚发车 <b>D58 14:09</b>；最快 <b>G243 07:53→16:04</b>（历时 08:11）。</p>
-      <p>对照：周一 12-14 同时段仍无 16:00-18:00 班次。</p>
-    </div>
-
-    <p>这一段的价值在于它<b>读出了一个否定答案</b>，并且自己做了对照验证——「周日没有」和「周一也没有」是两次独立查询的结果，不是推测。</p>
-
-    <h3>页面内跑一遍：GIF</h3>
-    <p>取「共 11 个车次 → 筛选 12:00-18:00 → 只剩 V594、D58 → 换周一对照」，直接从上面那条 2 倍速 mp4 里截出 11–20 秒，1920×1080、8 fps。</p>
-    <figure>
-      <img loading="lazy" src="../assets/train-12306-demo/train-12306-2x.gif" alt="12306 查票：共 11 个车次，筛选发车时间 12:00-18:00，只剩 V594 与 D58">
-    </figure>
-
-    <p class="note"><b>未登录、未下单</b>。车次与时刻是 12306 当场返回的查询结果。</p>
-  </section>
+  <h2>Browser · 真实网站</h2>
+  <ul>
+    <li><a class="card" href="browser.html">
+      <span class="t">订票与查票：飞猪杭州 → 重庆 · 12306 重庆 → 杭州返程</span>
+      <span class="d">两段全屏录屏 31.0 s / 21.8 s · 1920×1080 · 2 倍速 · 浏览器与 x-agint 控制台并列同屏</span>
+      <span class="tags">@x-agint/browser · 未登录、未下单</span>
+    </a></li>
+  </ul>
 </main>
 </body>
 </html>

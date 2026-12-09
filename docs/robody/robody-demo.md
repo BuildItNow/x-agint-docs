@@ -11,7 +11,7 @@
 ![机器人从阳台走到餐厅：穿过家具、迂回试探、被宠物拦停、重新规划](../../assets/robody-demo/robody-move-out.gif)
 
 上面这段是「**穿过过道，进入餐厅**」。完整录像（2 分 23 秒，1562x880，2 倍速）：
-**[robody-move-out.mp4](../../assets/robody-demo/robody-move-out.mp4)**。
+**[robody-move-out.mp4](../../assets/robody-demo/robody-move-out.mp4)**。页内播放见 **[演示网页](https://builditnow.github.io/x-agint-docs/demos/robody.html)**。
 
 字幕依次是「从阳台出发」→「避开桌椅板凳，逐步脱困」→「迂回试探，寻找通道」→
 「穿过过道，进入餐厅」→「餐厅遇到宠物停下」→「退让后重新规划路线」→「到达餐厅，停稳」。

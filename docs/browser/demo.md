@@ -9,7 +9,7 @@
 ![飞猪订票：点击搜索进结果页、筛选下午时段、选定厦航 MF8473 ¥350](../../assets/flight-demo/flight-booking-2x.gif)
 
 上面这段取「点击搜索 → 筛选下午时段 → 选定厦航 MF8473 ¥350」。完整录像：
-**[flight-booking.mp4](../../assets/flight-demo/flight-booking.mp4)** — 31.0 秒，1920x1080，2 倍速。页内播放见 **[演示网页](https://builditnow.github.io/x-agint-docs/demos/)**。
+**[flight-booking.mp4](../../assets/flight-demo/flight-booking.mp4)** — 31.0 秒，1920x1080，2 倍速。页内播放见 **[演示网页](https://builditnow.github.io/x-agint-docs/demos/browser.html)**。
 
 字幕依次是：
 
@@ -31,7 +31,7 @@
 ![12306 查票：共 11 个车次，筛选发车时间 12:00-18:00，只剩 V594 与 D58](../../assets/train-12306-demo/train-12306-2x.gif)
 
 上面这段取「共 11 个车次 → 筛选 12:00-18:00 → 只剩 V594、D58」。完整录像：
-**[train-12306.mp4](../../assets/train-12306-demo/train-12306.mp4)** — 21.8 秒，1920x1080，2 倍速。页内播放见同一个 **[演示网页](https://builditnow.github.io/x-agint-docs/demos/)**。
+**[train-12306.mp4](../../assets/train-12306-demo/train-12306.mp4)** — 21.8 秒，1920x1080，2 倍速。页内播放见同一个 **[演示网页](https://builditnow.github.io/x-agint-docs/demos/browser.html)**。
 
 这一段的价值在于它**读出了一个否定答案**，并且自己做了对照验证：
 

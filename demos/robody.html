@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robody 演示 · 阳台 ⇄ 餐厅</title>
+<style>
+  :root{--bg:#0d1117;--fg:#e6edf3;--muted:#9fb3cc;--line:#202832;--accent:#40dc87;--warn:#e5484d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 24px 90px}
+  .crumb{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb a:hover{color:var(--accent)}
+  h1{font-size:30px;line-height:1.35;margin:0 0 12px}
+  .lead{color:var(--muted);margin:0 0 26px}
+  .toc{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+  .toc a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  section{margin-top:56px;padding-top:34px;border-top:1px solid var(--line)}
+  section h2{font-size:26px;line-height:1.4;margin:0 0 12px}
+  h3{font-size:19px;margin:34px 0 12px}
+  video,img{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#000}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 8px;color:var(--muted);font-size:14px}
+  .meta b{color:var(--fg);font-weight:600}
+  .src{margin:0 0 8px;color:var(--muted);font-size:14px}
+  .src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+  .card{margin-top:22px;padding:18px 20px;border:1px solid var(--accent);border-radius:10px;background:rgba(64,220,135,.07)}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin:0}
+  figcaption{color:var(--muted);font-size:14px;margin:8px 0 0}
+  figure{margin:0 0 22px}
+  p{margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#161b22;color:var(--muted);font-weight:600}
+  .cap{color:var(--muted);font-size:14px;margin:0 0 26px}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="https://github.com/BuildItNow/x-agint-docs">x-agint-docs</a> · <a href="./">演示</a> · Robody</div>
+
+  <h1>ROBODY 演示：阳台 ⇄ 餐厅</h1>
+  <p class="lead">一台<b>真实机器人</b>，由 AI 智能体通过 robody MCP 工具驱动，画面实时录自主机屏幕。每一次位姿变化都是机器人真实走过的轨迹。LEAP_ROS 底盘跑 <code>x-ros2</code> 这套栈（ROS2 Humble + micro-ROS + Robody MCP + X-Agent + QWen 3.8 Flash），一次会话走完去程与返程。两段都按 <b>2 倍速</b>播放。</p>
+
+  <div class="toc">
+    <a href="#out">去程 · 阳台 → 餐厅</a>
+    <a href="#home">返程 · 餐厅 → 阳台</a>
+    <a href="#pages">五个控制台页面</a>
+    <a href="#arch">架构与设备</a>
+  </div>
+
+  <section id="out">
+    <h2>去程：阳台 → 餐厅</h2>
+    <figure>
+      <video controls preload="metadata" playsinline src="../assets/robody-demo/robody-move-out.mp4"></video>
+      <figcaption>片头卡 → 带字幕正文 → 架构图页 → 设备页 → 尾页，一次 <code>ffmpeg concat</code> 五段合成。</figcaption>
+    </figure>
+    <div class="meta">
+      <span>时长 <b>2 分 23 秒</b></span>
+      <span>分辨率 <b>1562×880</b></span>
+      <span>播放速度 <b>2 倍速</b></span>
+    </div>
+    <p class="src">原文件：<a href="../assets/robody-demo/robody-move-out.mp4">robody-move-out.mp4</a></p>
+
+    <p>字幕依次是「从阳台出发」→「避开桌椅板凳，逐步脱困」→「迂回试探，寻找通道」→「穿过过道，进入餐厅」→「餐厅遇到宠物停下」→「退让后重新规划路线」→「到达餐厅，停稳」。</p>
+
+    <h3>页面内跑一遍：GIF</h3>
+    <p>取「穿过过道，进入餐厅」这一段（66–84 秒），1562×880、8 fps。</p>
+    <figure>
+      <img loading="lazy" src="../assets/robody-demo/robody-move-out.gif" alt="机器人从阳台走到餐厅：穿过家具、迂回试探、被宠物拦停、重新规划">
+    </figure>
+  </section>
+
+  <section id="home">
+    <h2>返程：餐厅 → 阳台</h2>
+    <figure>
+      <video controls preload="metadata" playsinline src="../assets/robody-demo/robody-back-home.mp4"></video>
+      <figcaption>起点就是去程停下的那张餐桌边。</figcaption>
+    </figure>
+    <div class="meta">
+      <span>时长 <b>1 分 12 秒</b></span>
+      <span>分辨率 <b>1562×880</b></span>
+      <span>播放速度 <b>2 倍速</b></span>
+    </div>
+    <p class="src">原文件：<a href="../assets/robody-demo/robody-back-home.mp4">robody-back-home.mp4</a></p>
+
+    <p>客厅那堆家具正是去程绕了半天的同一堆，所以返程是把紧凑机动倒过来看一遍：从餐桌区域挤出来、穿过过道、然后一路开阔直插回阳台。字幕依次是「餐厅出发，返回阳台」→「桌椅板凳脱困」→「穿过过道」→「到达阳台，停稳」。</p>
+
+    <h3>页面内跑一遍：GIF</h3>
+    <p>取「桌椅板凳脱困」这一段（15–35 秒），1562×880、8 fps。</p>
+    <figure>
+      <img loading="lazy" src="../assets/robody-demo/robody-back-home.gif" alt="机器人从餐厅走回阳台，从家具堆里挤出来">
+    </figure>
+  </section>
+
+  <section id="pages">
+    <h2>背后的五个控制台页面</h2>
+    <p class="cap">五张截图全部打在<b>真实地图</b> <code>home_1f</code>（家-一楼，37 条部件）上，顺序与页顶导航一致。</p>
+
+    <h3>首页 · <code>/</code></h3>
+    <p>一页看全局：左侧雷达极坐标与速度下发，中间实时地图，右侧地图状态与定位。雷达按 15° 一格铺开，通过扇区形式，将周边的空间语义反馈给机器人。这张图上定位已经锁住：<code>-3.51, -0.24 m @ -175.3°</code>，匹配成功、分数 2.45（7 根提线，其中 4 根配对分满 1.000）。</p>
+    <figure><img loading="lazy" src="../assets/robody-demo/page-home.jpg" alt="/：首页，雷达扇区带语义标注（绿墙 / 阳台 / 洗衣机 / 沙发 / 过道 / 茶几），中间是 home_1f 实时地图"></figure>
+
+    <h3>地图 · <code>/map</code></h3>
+    <p>编辑这张地图：部件折线（灰）定几何，物件矩形（橙）定家具，空间框（蓝）定房间。它存的就是 <code>robody_map_objects</code> 回的内容：5 个空间、17 个物件，也是寻路时墙和家具的先验来源。</p>
+    <figure><img loading="lazy" src="../assets/robody-demo/page-map.jpg" alt="/map：home_1f 俯视图，37 条部件、5 个空间框、17 个物件矩形"></figure>
+
+    <h3>导航 · <code>/path</code></h3>
+    <p>按下发那一帧的雷达现建栅格、现寻路。起点取实测位姿 <code>-3.63,-0.15 @ -158.4°</code>，目标 <code>1.92,0.70</code> 落在餐厅，回 <b>27 环节 · 6.64 米 · 13 段直行 · 14 次原地转 · 0.04 秒</b>，终点残差 0.05 米；这串环节就是 <code>move_paths</code> 的入参本体，页上「执行路径」原样下发。</p>
+    <figure><img loading="lazy" src="../assets/robody-demo/page-path.jpg" alt="/path：home_1f 上用实时雷达帧做栅格寻路，27 个环节、6.64 米路径画回地图"></figure>
+
+    <h3>碰撞 · <code>/collision</code></h3>
+    <p>看拦停判据长什么样：把车身盒和反应走廊画在车体系雷达上，判定本身跑在 service 里、用真下发时同一批函数，本页只画不算（也不发 <code>/cmd_vel</code>，可以随便改速度反复试）。<code>move</code> 0.25 米每秒对 309 个实时点回<b>放行</b>：拦停盒半边长 0.200 / 0.150 米，走廊 0.375 × 0.150 米。</p>
+    <figure><img loading="lazy" src="../assets/robody-demo/page-collision.jpg" alt="/collision：判定「放行」，车身盒 0.20x0.10 米，反应走廊长 0.375 米，覆盖 309 个实时雷达点"></figure>
+
+    <h3>位姿 · <code>/match</code></h3>
+    <p>把一帧雷达贴回地图部件上，解出车在地图里的位姿——五页里唯一把匹配过程整个摊开的页面，分三步跑完：提特征、候选投票、打分。样本 <code>keting_k2</code> 第 4 帧（4 条部件）贴 <code>home_1f</code>（37 条）：<b>156 毫秒</b>，置信 3.973、4 对全部成立、角度 −1.8°、平移 2.725 米，次高候选为空（解唯一）。</p>
+    <figure><img loading="lazy" src="../assets/robody-demo/page-match.jpg" alt="/match：样本 keting_k2 第 4 帧贴到 home_1f，156 毫秒解出，置信 3.973，4 对全部成立"></figure>
+  </section>
+
+  <section id="arch">
+    <h2>架构与设备</h2>
+    <figure><img loading="lazy" src="../assets/robody-demo/03-out-architecture.jpg" alt="x-ros2 的六层系统架构图，灰阶，顶部有 Turborepo / Node.js / TypeScript / ROS2 Humble 标签"></figure>
+    <table>
+      <thead><tr><th>层</th><th>模块</th><th>技术栈</th></tr></thead>
+      <tbody>
+        <tr><td>应用层</td><td>X-Agent 智能体（走 MCP 驱动机器人）· x-ros2-web 控制台</td><td>TypeScript · React, Vite, Canvas 2D</td></tr>
+        <tr><td>上位机服务层</td><td>x-ros2-mcp 感知与运动 · x-ros2-map 定位建图 · x-ros2-vis 视觉</td><td>Node.js · TS（vis 是 Python）</td></tr>
+        <tr><td>ROS2 服务层</td><td>x-ros2-service — 唯一对接 ROS2 节点的一层</td><td>Node.js 20 · rclnodejs</td></tr>
+        <tr><td>ROS2 节点层</td><td>core 底盘 / 里程计 · camera · lidar /scan</td><td>C++ · colcon</td></tr>
+        <tr><td>通信层</td><td>micro_ros_agent — UDP 上的 micro-ROS</td><td>XRCE-DDS</td></tr>
+        <tr><td>硬件层</td><td>ESP32S3 · TT 减速电机 · Camsense 雷达 · 8.4V 锂电</td><td></td></tr>
+      </tbody>
+    </table>
+    <p><code>rclnodejs</code> 是唯一往 ROS2 里绑的那一环，所以 ROS2 服务层卡在上位机服务与节点中间。</p>
+
+    <figure><img loading="lazy" src="../assets/robody-demo/05-out-hardware.jpg" alt="设备信息页：左边是机器人整机照片，右边是四组参数——驱动电机 / 激光雷达 / 控制板 / 电源与系统"></figure>
+    <table>
+      <thead><tr><th>组</th><th>参数</th></tr></thead>
+      <tbody>
+        <tr><td>驱动电机</td><td>TT 直流编码减速电机 · 9V DC · 150 RPM · 减速比 1:90 行星齿轮</td></tr>
+        <tr><td>激光雷达</td><td>Camsense · 接口 MX1.25-4P · 波特率 115200</td></tr>
+        <tr><td>控制板</td><td>ESP32S3 双核 micro-ROS · 板载电机驱动 / 超声波 / 舵机接口 · Wi-Fi · 蓝牙 · 串口</td></tr>
+        <tr><td>电源与系统</td><td>8.4V 锂电 XH2.54 · ROS2 Humble · 话题 /cmd_vel /odom /scan</td></tr>
+      </tbody>
+    </table>
+    <p>没有 IMU：<code>robody_state</code> 只报四路 <code>camera · battery · odom · scan</code>。</p>
+
+    <div class="card">
+      <p>文档全文见 <a style="color:var(--accent)" href="https://github.com/BuildItNow/x-agint-docs/blob/main/docs/robody/robody-demo.md">docs/robody/robody-demo.md</a>。</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
