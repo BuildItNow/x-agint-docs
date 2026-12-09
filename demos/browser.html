@@ -14,9 +14,13 @@
   .crumb a:hover{color:var(--accent)}
   h1{font-size:30px;line-height:1.35;margin:0 0 12px}
   .lead{color:var(--muted);margin:0 0 26px}
-  .toc{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 10px}
-  .toc a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px}
-  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  nav.toc{margin:0 0 36px;padding:16px 22px;border:1px solid var(--line);border-radius:10px;background:#11161d}
+  nav.toc .h{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  nav.toc ul{list-style:none;margin:0;padding:0}
+  nav.toc li{margin:0 0 6px;font-size:15px}
+  nav.toc li:last-child{margin:0}
+  nav.toc a{color:var(--fg);text-decoration:none}
+  nav.toc a:hover{color:var(--accent)}
   section{margin-top:56px;padding-top:34px;border-top:1px solid var(--line)}
   section h2{font-size:26px;line-height:1.4;margin:0 0 12px}
   video,img{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#000}
@@ -44,10 +48,13 @@
   <h1>两段完整录屏：订票与查票</h1>
   <p class="lead">浏览器与 x-agint 控制台并列同屏：左边是 agent 正在操作的真实网页，右边是它自己的工具调用面板。两段都按 <b>2 倍速</b>播放，均由已发布的 <b>@x-agint/browser</b> 驱动，没有补拍。</p>
 
-  <div class="toc">
-    <a href="#flight">订票 · 杭州 → 重庆</a>
-    <a href="#train">查票 · 重庆 → 杭州</a>
-  </div>
+  <nav class="toc">
+    <span class="h">目录</span>
+    <ul>
+      <li><a href="#flight">订票 · 杭州 → 重庆</a></li>
+      <li><a href="#train">查票 · 重庆 → 杭州</a></li>
+    </ul>
+  </nav>
 
   <section id="flight">
     <h2>订票：杭州 → 重庆，周六下午的直飞</h2>

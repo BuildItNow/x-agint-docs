@@ -14,9 +14,13 @@
   .crumb a:hover{color:var(--accent)}
   h1{font-size:30px;line-height:1.35;margin:0 0 12px}
   .lead{color:var(--muted);margin:0 0 26px}
-  .toc{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 10px}
-  .toc a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px}
-  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  nav.toc{margin:0 0 36px;padding:16px 22px;border:1px solid var(--line);border-radius:10px;background:#11161d}
+  nav.toc .h{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  nav.toc ul{list-style:none;margin:0;padding:0}
+  nav.toc li{margin:0 0 6px;font-size:15px}
+  nav.toc li:last-child{margin:0}
+  nav.toc a{color:var(--fg);text-decoration:none}
+  nav.toc a:hover{color:var(--accent)}
   section{margin-top:56px;padding-top:34px;border-top:1px solid var(--line)}
   section h2{font-size:26px;line-height:1.4;margin:0 0 12px}
   h3{font-size:19px;margin:34px 0 12px}
@@ -44,12 +48,15 @@
   <h1>ROBODY 演示：阳台 ⇄ 餐厅</h1>
   <p class="lead">一台<b>真实机器人</b>，由 AI 智能体通过 robody MCP 工具驱动，画面实时录自主机屏幕。每一次位姿变化都是机器人真实走过的轨迹。LEAP_ROS 底盘跑 <code>x-ros2</code> 这套栈（ROS2 Humble + micro-ROS + Robody MCP + X-Agent + QWen 3.8 Flash），一次会话走完去程与返程。两段都按 <b>2 倍速</b>播放。</p>
 
-  <div class="toc">
-    <a href="#out">去程 · 阳台 → 餐厅</a>
-    <a href="#home">返程 · 餐厅 → 阳台</a>
-    <a href="#pages">五个控制台页面</a>
-    <a href="#arch">架构与设备</a>
-  </div>
+  <nav class="toc">
+    <span class="h">目录</span>
+    <ul>
+      <li><a href="#out">去程 · 阳台 → 餐厅</a></li>
+      <li><a href="#home">返程 · 餐厅 → 阳台</a></li>
+      <li><a href="#pages">五个控制台页面</a></li>
+      <li><a href="#arch">架构与设备</a></li>
+    </ul>
+  </nav>
 
   <section id="out">
     <h2>去程：阳台 → 餐厅</h2>
